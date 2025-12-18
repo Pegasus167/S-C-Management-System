@@ -1,7 +1,9 @@
 from fastapi import FastAPI
-from app.routers import auth
+from app.auth.routes import router as auth_router
+from app.routers.protected import router as protected_router
 
-def create_app() -> FastAPI:
+def create_app():
     app = FastAPI()
-    app.include_router(auth.router)
+    app.include_router(auth_router)
+    app.include_router(protected_router)
     return app
